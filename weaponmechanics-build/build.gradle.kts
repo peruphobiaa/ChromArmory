@@ -58,3 +58,4 @@ tasks.shadowJar {
     relocate("com.zaxxer.hikari", "$libPackage.hikari")
     relocate("kotlin.", "$libPackage.kotlin.")
     relocate("com.cryptomorin.xseries", "$libPackage.xseries")
+}
