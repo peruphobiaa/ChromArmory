@@ -10,10 +10,8 @@ dependencies {
     // Main project code
     implementation(project(":weaponmechanics-core"))
 
-    // Platform modules
-    file("../weaponmechanics-platforms/paper").listFiles()?.forEach {
-        implementation(project(":${it.name}"))
-    }
+    // Solo el módulo activo
+    implementation(project(":v26_3_R1"))
 }
 
 java { toolchain { languageVersion.set(JavaLanguageVersion.of(25)) } }
@@ -60,4 +58,3 @@ tasks.shadowJar {
     relocate("com.zaxxer.hikari", "$libPackage.hikari")
     relocate("kotlin.", "$libPackage.kotlin.")
     relocate("com.cryptomorin.xseries", "$libPackage.xseries")
-}
