@@ -36,8 +36,10 @@ rootProject.name = "WeaponMechanics"
 include("weaponmechanics-build")
 include("weaponmechanics-core")
 
-file("./weaponmechanics-platforms/paper").listFiles()?.filter { it.isDirectory }?.forEach { subDir ->
-    val subProjectName = subDir.name
-    include(":$subProjectName")
-    project(":$subProjectName").projectDir = subDir
-}
+file("./weaponmechanics-platforms/paper").listFiles()
+    ?.filter { it.isDirectory && it.name == "v26_3_R1" }
+    ?.forEach { subDir ->
+        val subProjectName = subDir.name
+        include(":$subProjectName")
+        project(":$subProjectName").projectDir = subDir
+    }
