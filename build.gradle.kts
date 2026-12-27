@@ -43,3 +43,11 @@ allprojects {
     }
 }
 
+tasks.register("compileActive") {
+    group = "weaponmechanics"
+    description = "Compiles only the v26_3_R1 module and packages the final jar"
+    dependsOn(
+        ":v26_3_R1:build",
+        ":weaponmechanics-build:shadowJar"
+    )
+}
